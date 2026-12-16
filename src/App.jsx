@@ -1,28 +1,32 @@
-import React, { useEffect, useState } from 'react';
+
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { GameProvider } from './context/GameContext';
+
 import Home from './pages/Home';
 import Game from './pages/Game';
 import NotFound from './pages/NotFound';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsConditions from './pages/TermsConditions';
 
 function AppContent() {
-  const [path, setPath] = useState(window.location.pathname);
-
-  const navigate = (nextPath) => {
-    if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
-    setPath(nextPath);
-  };
-
-  useEffect(() => {
-    const handlePopState = () => setPath(window.location.pathname);
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  if (path === '/') return <Home onNavigate={navigate} />;
-  if (path === '/game') return <Game onNavigate={navigate} />;
-  return <NotFound onNavigate={navigate} />;
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/game" element={<Game />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/terms-conditions" element={<TermsConditions />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
 }
 
 export default function App() {
-  return <GameProvider><AppContent /></GameProvider>;
+  return (
+    <BrowserRouter>
+      <GameProvider>
+        <AppContent />
+      </GameProvider>
+    </BrowserRouter>
+  );
 }

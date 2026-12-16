@@ -1,4 +1,6 @@
+
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const OPTIONS = [
   { count: 2, label: "2 Players", colors: ["red", "yellow"] },
@@ -8,6 +10,7 @@ const OPTIONS = [
 
 export default function PlayerSelection({ onStart }) {
   const [playerCount, setPlayerCount] = useState(2);
+  const onNavigate = useNavigate();
 
   return (
     <div className="player-selection-page">
@@ -15,24 +18,31 @@ export default function PlayerSelection({ onStart }) {
         <div className="home-dice-icon">🎲</div>
         <h1>Classic Ludo</h1>
         <p>Select the number of players</p>
+
         <div className="player-options">
           {OPTIONS.map((option) => (
             <button
               key={option.count}
               type="button"
-              className={`player-option ${playerCount === option.count ? "active" : ""}`}
+              className={`player-option ${
+                playerCount === option.count ? "active" : ""
+              }`}
               onClick={() => setPlayerCount(option.count)}
               aria-pressed={playerCount === option.count}
             >
               <strong>{option.label}</strong>
               <span className="player-colors">
                 {option.colors.map((color) => (
-                  <i key={color} className={`player-color ${color}`} />
+                  <i
+                    key={color}
+                    className={`player-color ${color}`}
+                  />
                 ))}
               </span>
             </button>
           ))}
         </div>
+
         <button
           type="button"
           className="start-game-btn"
@@ -40,7 +50,17 @@ export default function PlayerSelection({ onStart }) {
         >
           Start Game
         </button>
-      </div>
+      
+
+      <button onClick={() => onNavigate("/privacy-policy")}>
+        Privacy Policy
+      </button>
+
+      <button onClick={() => onNavigate("/terms-conditions")}>
+        Terms & Conditions
+      </button>
+    </div>
+
     </div>
   );
 }
