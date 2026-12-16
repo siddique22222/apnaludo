@@ -11,6 +11,8 @@
   --line: #aeb7bd;
 }
 
+.btns{padding: 10px; border: none; background: #00669e; color: #fff; margin: 5px; border-radius: 5px;}
+
 /* Board Wrapper */
 
 .board-wrapper {

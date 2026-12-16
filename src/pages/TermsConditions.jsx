@@ -1,12 +1,17 @@
 
 import React from "react";
 import "../styles/PrivacyPolicy.css";
+import { useNavigate } from "react-router-dom";
 
 export default function TermsConditions() {
+    const onNavigate = useNavigate();
   return (
     <div className="legal-page">
       <div className="legal-hero">
         <div className="legal-hero-content">
+             <button className="btns" onClick={() => onNavigate("/")}>
+        Home
+      </button>
           <span className="legal-badge">APNALUDO</span>
           <h1>Terms & Conditions</h1>
           <p>

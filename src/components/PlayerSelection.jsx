@@ -52,11 +52,11 @@ export default function PlayerSelection({ onStart }) {
         </button>
       
 
-      <button onClick={() => onNavigate("/privacy-policy")}>
+      <button className="btns" onClick={() => onNavigate("/privacy-policy")}>
         Privacy Policy
       </button>
 
-      <button onClick={() => onNavigate("/terms-conditions")}>
+      <button className="btns" onClick={() => onNavigate("/terms-conditions")}>
         Terms & Conditions
       </button>
     </div>
