@@ -1,10 +1,14 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
 import LudoBoard from '../components/LudoBoard';
 import GameOverModal from '../components/GameOverModal';
 import { useGame } from '../context/GameContext';
 
-export default function Game({ onNavigate }) {
+export default function Game() {
+  const navigate = useNavigate();
+
   const {
     players,
     currentPlayer,
@@ -22,9 +26,10 @@ export default function Game({ onNavigate }) {
     return (
       <main className="game-empty">
         <h2>No Game Started</h2>
+
         <button
           type="button"
-          onClick={() => onNavigate('/')}
+          onClick={() => navigate('/')}
         >
           Go Home
         </button>
@@ -44,7 +49,7 @@ export default function Game({ onNavigate }) {
         <button
           type="button"
           className="back-home-btn"
-          onClick={() => onNavigate('/')}
+          onClick={() => navigate('/')}
         >
           ← Home
         </button>
@@ -81,8 +86,6 @@ export default function Game({ onNavigate }) {
 
       <div className="game-content">
 
-        {/* Game Status */}
-
         <div className="game-info">
 
           <h3 id="status">
@@ -96,8 +99,6 @@ export default function Game({ onNavigate }) {
           </p>
 
         </div>
-
-        {/* Complete Ludo Board + Four Player Dice */}
 
         <LudoBoard
           players={players}
@@ -116,7 +117,7 @@ export default function Game({ onNavigate }) {
       <GameOverModal
         winner={winner}
         onRestart={restartGame}
-        onHome={() => onNavigate('/')}
+        onHome={() => navigate('/')}
       />
 
     </main>

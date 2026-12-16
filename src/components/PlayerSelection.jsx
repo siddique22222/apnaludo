@@ -10,7 +10,7 @@ const OPTIONS = [
 
 export default function PlayerSelection({ onStart }) {
   const [playerCount, setPlayerCount] = useState(2);
-  const onNavigate = useNavigate();
+  const navigate = useNavigate();
 
   return (
     <div className="player-selection-page">
@@ -31,6 +31,7 @@ export default function PlayerSelection({ onStart }) {
               aria-pressed={playerCount === option.count}
             >
               <strong>{option.label}</strong>
+
               <span className="player-colors">
                 {option.colors.map((color) => (
                   <i
@@ -50,17 +51,18 @@ export default function PlayerSelection({ onStart }) {
         >
           Start Game
         </button>
-      
+     
 
-      <button className="btns" onClick={() => onNavigate("/privacy-policy")}>
-        Privacy Policy
-      </button>
+      <div className="home-legal-links">
+        <button className="btns" onClick={() => navigate('/privacy-policy')}>
+          Privacy Policy
+        </button>
 
-      <button className="btns" onClick={() => onNavigate("/terms-conditions")}>
-        Terms & Conditions
-      </button>
-    </div>
-
+        <button className="btns" onClick={() => navigate('/terms-conditions')}>
+          Terms & Conditions
+        </button>
+      </div>
+       </div>
     </div>
   );
 }

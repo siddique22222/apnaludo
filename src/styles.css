@@ -16,9 +16,8 @@
 /* Board Wrapper */
 
 .board-wrapper {
-  width: 100%;
-  min-height: 100vh;
-  padding: 80px 12px;
+  width: 100%; 
+  padding:5px;
 
   display: flex;
   justify-content: center;
@@ -1026,4 +1025,358 @@
   .player-option {
     padding: 12px;
   }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================
+   APNALUDO - GAME PAGE
+===================================== */
+
+.game-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f3f6fc;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172b50;
+  box-sizing: border-box;
+}
+
+.game-page *,
+.game-empty * {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   GAME HEADER
+===================================== */
+
+.game-header {
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: linear-gradient(135deg, #172b50, #1769e0);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  position: relative;
+  z-index: 10;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* BACK HOME BUTTON */
+
+.back-home-btn {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.back-home-btn:hover {
+  background: #ffffff;
+  color: #1769e0;
+  transform: translateY(-2px);
+}
+
+/* HEADER ACTIONS */
+
+.game-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* PLAYER COUNT */
+
+.game-player-count {
+  padding: 9px 15px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* NEW GAME BUTTON */
+
+.new-game-btn {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1769e0;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.new-game-btn:hover {
+  background: #eaf2ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.new-game-btn:active,
+.back-home-btn:active {
+  transform: scale(0.96);
+}
+
+/* =====================================
+   GAME CONTENT
+===================================== */
+
+.game-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding:0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0px;
+}
+
+/* =====================================
+   GAME STATUS
+===================================== */
+
+.game-info {
+  width: 100%;
+  max-width: 650px; 
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e3eaf5; 
+  box-shadow: 0 4px 15px rgba(25, 55, 100, 0.05);
+}
+
+.game-info h3 {
+  margin: 0 0 7px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #1769e0;
+}
+
+.game-info p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* =====================================
+   LUDO BOARD CONTAINER
+===================================== */
+
+.game-content > * {
+  max-width: 100%;
+}
+
+/* =====================================
+   EMPTY GAME SCREEN
+===================================== */
+
+.game-empty {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  background: #f3f6fc;
+  text-align: center;
+}
+
+.game-empty h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #172b50;
+}
+
+.game-empty button {
+  padding: 12px 28px;
+  background: #1769e0;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.game-empty button:hover {
+  background: #124bb0;
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .game-header {
+    padding: 12px 15px;
+    min-height: 65px;
+  }
+
+  .game-header h1 {
+    font-size: 20px;
+  }
+
+  .back-home-btn,
+  .new-game-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .game-player-count {
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .game-header-actions {
+    gap: 8px;
+  }
+
+ 
+ 
+
+  .game-info h3 {
+    font-size: 18px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 520px) {
+  .game-header {
+    padding: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 7px;
+  }
+
+  .game-header h1 {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .back-home-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .game-header-actions {
+    gap: 6px;
+  }
+
+  .game-player-count {
+    display: none;
+  }
+
+  .new-game-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+ 
+ 
+
+  .game-info h3 {
+    font-size: 16px;
+  }
+
+  .game-info p {
+    font-size: 12px;
+  }
+
+  .game-empty h2 {
+    font-size: 23px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 350px) {
+  .game-header {
+    padding: 9px 7px;
+    gap: 5px;
+  }
+
+  .game-header h1 {
+    font-size: 14px;
+  }
+
+  .back-home-btn,
+  .new-game-btn {
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+.game-header button:focus-visible,
+.game-empty button:focus-visible {
+  outline: 3px solid #ffd54f;
+  outline-offset: 3px;
 }
