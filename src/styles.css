@@ -55,8 +55,7 @@
   grid-template-columns: repeat(15, minmax(0, 1fr));
   grid-template-rows: repeat(15, minmax(0, 1fr));
 
-  background: white;
-  border: 3px solid white;
+  background: white; 
 
   box-shadow: 0 5px 20px rgba(0,0,0,.4);
 
@@ -135,7 +134,7 @@
 
 /* Inner Home Boundaries */
 
-.board .yard-inner-red {
+/* .board .yard-inner-red {
   box-shadow: inset 0 0 0 1px #ddd;
 }
 
@@ -149,7 +148,7 @@
 
 .board .yard-inner-blue {
   box-shadow: inset 0 0 0 1px #ddd;
-}
+} */
 
 /* =====================================
    CIRCULAR TOKEN SLOTS
@@ -219,22 +218,22 @@
 
 .board .lane-red {
   background: var(--red) !important;
-  border: 1px solid #fff !important;
+  /* border: 1px solid #fff !important; */
 }
 
 .board .lane-green {
   background: var(--green) !important;
-  border: 1px solid #fff !important;
+  /* border: 1px solid #fff !important; */
 }
 
 .board .lane-yellow {
   background: var(--yellow) !important;
-  border: 1px solid #fff !important;
+  /* border: 1px solid #fff !important; */
 }
 
 .board .lane-blue {
   background: var(--blue) !important;
-  border: 1px solid #fff !important;
+  /* border: 1px solid #fff !important; */
 }
 
 /* =====================================
@@ -243,22 +242,22 @@
 
 .board .center-red {
   background: var(--red) !important;
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  /* clip-path: polygon(0 0, 100% 0, 100% 100%); */
 }
 
 .board .center-green {
   background: var(--green) !important;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
+  /* clip-path: polygon(0 0, 100% 0, 0 100%); */
 }
 
 .board .center-yellow {
   background: var(--yellow) !important;
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  /* clip-path: polygon(100% 0, 100% 100%, 0 100%); */
 }
 
 .board .center-blue {
   background: var(--blue) !important;
-  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  /* clip-path: polygon(0 0, 100% 100%, 0 100%); */
 }
 
 /* Center Trophy */
@@ -612,7 +611,7 @@
 @media (max-width: 600px) {
 
   .board-wrapper {
-    padding: 65px 8px;
+    padding: 65px 0px;
   }
 
   .ludo-game-layout {
@@ -654,6 +653,33 @@
     font-size: 9px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 .green.active .corner-dice .active{ border-color: #01c020!important;}
