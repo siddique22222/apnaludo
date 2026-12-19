@@ -14,6 +14,7 @@ export default function Game() {
     currentPlayer,
     legalTokens,
     waitingForMove,
+    isMoving,
     winner,
     gameOver,
     message,
@@ -86,6 +87,8 @@ export default function Game() {
 
       <div className="game-content">
 
+        {/* Game Status */}
+
         <div className="game-info">
 
           <h3 id="status">
@@ -100,10 +103,13 @@ export default function Game() {
 
         </div>
 
+        {/* Ludo Board + Automatic Token Movement */}
+
         <LudoBoard
           players={players}
           currentPlayer={currentPlayer}
           waitingForMove={waitingForMove}
+          isMoving={isMoving}
           legalTokens={legalTokens}
           onTokenSelect={selectToken}
           onRollDice={rollDice}

@@ -1619,3 +1619,83 @@
     font-size: 15px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Dice rolling - Flip and Tumble */
+
+.dice-button {
+  perspective: 500px;
+  transform-style: preserve-3d;
+}
+
+.dice-button.rolling {
+  animation: dice-bounce .22s infinite alternate;
+}
+
+.dice-button.rolling .dice {
+  animation: dice-tumble .4s linear infinite;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+
+/* Up and Down Bounce */
+
+@keyframes dice-bounce {
+  0% {
+    transform: translateY(-5px) rotate(-8deg) scale(0.95);
+  }
+
+  100% {
+    transform: translateY(5px) rotate(8deg) scale(1.08);
+  }
+}
+
+/* Forward / Backward Flip */
+
+@keyframes dice-tumble {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+
+  25% {
+    transform: rotateX(180deg) rotateY(90deg) rotateZ(45deg);
+  }
+
+  50% {
+    transform: rotateX(360deg) rotateY(180deg) rotateZ(90deg);
+  }
+
+  75% {
+    transform: rotateX(540deg) rotateY(270deg) rotateZ(135deg);
+  }
+
+  100% {
+    transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg);
+  }
+}

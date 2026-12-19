@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 const PATTERNS = {
   1: [4],
@@ -18,28 +18,104 @@ export default function Dice({
   const [rolling, setRolling] = useState(false);
   const [displayValue, setDisplayValue] = useState(value);
 
+  const timerRef = useRef(null);
+  const intervalRef = useRef(null);
+  const audioContextRef = useRef(null);
+
+  // Generate dice rolling sound using Web Audio API
+  const playDiceSound = (frequency = 180, duration = 0.045) => {
+    try {
+      const AudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContext) return;
+
+      if (!audioContextRef.current) {
+        audioContextRef.current = new AudioContext();
+      }
+
+      const ctx = audioContextRef.current;
+
+      if (ctx.state === 'suspended') {
+        ctx.resume();
+      }
+
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      oscillator.type = 'triangle';
+      oscillator.frequency.setValueAtTime(frequency, ctx.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(
+        65,
+        ctx.currentTime + duration
+      );
+
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(
+        0.10,
+        ctx.currentTime + 0.005
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        ctx.currentTime + duration
+      );
+
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+
+      oscillator.start();
+      oscillator.stop(ctx.currentTime + duration);
+    } catch (error) {
+      console.warn('Dice audio unavailable:', error);
+    }
+  };
+
   useEffect(() => {
     if (!rolling) {
       setDisplayValue(value);
     }
   }, [value, rolling]);
 
-  const handleRoll = async () => {
+  useEffect(() => {
+    return () => {
+      clearTimeout(timerRef.current);
+      clearInterval(intervalRef.current);
+    };
+  }, []);
+
+  const handleRoll = () => {
     if (rolling || disabled) return;
 
     setRolling(true);
 
-    // Dice rolling animation: 1.1 seconds
-    await new Promise(resolve => {
-      window.setTimeout(resolve, 1100);
-    });
+    // Rolling sound + changing dice numbers
+    intervalRef.current = setInterval(() => {
+      const randomNumber = Math.floor(Math.random() * 6) + 1;
 
-    const result = Math.floor(Math.random() * 6) + 1;
+      setDisplayValue(randomNumber);
 
-    setDisplayValue(result);
-    setRolling(false);
+      // Dice tumbling sound
+      playDiceSound(
+        150 + Math.random() * 100,
+        0.045
+      );
+    }, 100);
 
-    onRoll?.(result);
+    // Stop rolling after 1.2 seconds
+    timerRef.current = setTimeout(() => {
+      clearInterval(intervalRef.current);
+
+      const result = Math.floor(Math.random() * 6) + 1;
+
+      setDisplayValue(result);
+      setRolling(false);
+
+      // Final dice landing sound
+      playDiceSound(110, 0.12);
+
+      onRoll?.(result);
+
+    }, 1200);
   };
 
   return (
