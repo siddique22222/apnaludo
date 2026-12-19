@@ -20,55 +20,24 @@ export default function Dice({
 
   const timerRef = useRef(null);
   const intervalRef = useRef(null);
-  const audioContextRef = useRef(null);
+  const audioRef = useRef(null);
 
-  // Generate dice rolling sound using Web Audio API
-  const playDiceSound = (frequency = 180, duration = 0.045) => {
-    try {
-      const AudioContext =
-        window.AudioContext || window.webkitAudioContext;
+  // Load MP3 sound
+  useEffect(() => {
+    audioRef.current = new Audio('/sounds/dice-sound.mp3');
+    audioRef.current.preload = 'auto';
+    audioRef.current.volume = 0.8;
 
-      if (!AudioContext) return;
+    return () => {
+      clearTimeout(timerRef.current);
+      clearInterval(intervalRef.current);
 
-      if (!audioContextRef.current) {
-        audioContextRef.current = new AudioContext();
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
       }
-
-      const ctx = audioContextRef.current;
-
-      if (ctx.state === 'suspended') {
-        ctx.resume();
-      }
-
-      const oscillator = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      oscillator.type = 'triangle';
-      oscillator.frequency.setValueAtTime(frequency, ctx.currentTime);
-      oscillator.frequency.exponentialRampToValueAtTime(
-        65,
-        ctx.currentTime + duration
-      );
-
-      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(
-        0.10,
-        ctx.currentTime + 0.005
-      );
-      gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        ctx.currentTime + duration
-      );
-
-      oscillator.connect(gain);
-      gain.connect(ctx.destination);
-
-      oscillator.start();
-      oscillator.stop(ctx.currentTime + duration);
-    } catch (error) {
-      console.warn('Dice audio unavailable:', error);
-    }
-  };
+    };
+  }, []);
 
   useEffect(() => {
     if (!rolling) {
@@ -76,32 +45,41 @@ export default function Dice({
     }
   }, [value, rolling]);
 
-  useEffect(() => {
-    return () => {
-      clearTimeout(timerRef.current);
-      clearInterval(intervalRef.current);
-    };
-  }, []);
+  const playDiceSound = () => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    audio.pause();
+    audio.currentTime = 0;
+
+    audio.play().catch((error) => {
+      console.warn('Dice sound could not play:', error);
+    });
+  };
+
+  const stopDiceSound = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+  };
 
   const handleRoll = () => {
     if (rolling || disabled) return;
 
     setRolling(true);
 
-    // Rolling sound + changing dice numbers
+    // Play uploaded MP3 sound
+    playDiceSound();
+
+    // Change dice numbers while rolling
     intervalRef.current = setInterval(() => {
       const randomNumber = Math.floor(Math.random() * 6) + 1;
-
       setDisplayValue(randomNumber);
-
-      // Dice tumbling sound
-      playDiceSound(
-        150 + Math.random() * 100,
-        0.045
-      );
     }, 100);
 
-    // Stop rolling after 1.2 seconds
+    // Stop dice animation after 1.2 seconds
     timerRef.current = setTimeout(() => {
       clearInterval(intervalRef.current);
 
@@ -109,9 +87,6 @@ export default function Dice({
 
       setDisplayValue(result);
       setRolling(false);
-
-      // Final dice landing sound
-      playDiceSound(110, 0.12);
 
       onRoll?.(result);
 
@@ -129,7 +104,6 @@ export default function Dice({
       aria-label={`Roll dice. Current value ${displayValue}`}
     >
       <span className="dice" aria-hidden="true">
-
         {Array.from({ length: 9 }, (_, index) => (
           <i
             key={index}
@@ -140,7 +114,6 @@ export default function Dice({
             }`}
           />
         ))}
-
       </span>
     </button>
   );
